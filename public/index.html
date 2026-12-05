@@ -7,6 +7,28 @@
 <meta name="description" content="Growth Navigate is the 2026 editorial directory of 150 startup tools across SEO, writing, AI bypass, video, freelancing, creator and founder stacks — with live cost calculator, 50 US business methods and an AI stack architect." />
 <meta name="keywords" content="growth navigate startup tools, startup tool directory, startup stack calculator, SaaS tools 2026, US side hustle methods" />
 <link rel="canonical" href="https://growthnavigate.example/tools" />
+<script>
+(function () {
+  window.gnLogoFallback = function (img, url) {
+    if (!img || img.dataset.gnTried) { if (img) img.remove(); return; }
+    img.dataset.gnTried = '1';
+    if (url) img.src = url; else img.remove();
+  };
+  function sync() {
+    try {
+      var loc = window.location; if (!loc || !loc.host) return;
+      var url = loc.origin + loc.pathname;
+      var can = document.querySelector('link[rel=canonical]');
+      if (can) can.href = url;
+      var og = document.querySelector('meta[property="og:url"]'); if (og) og.content = url;
+      var tw = document.querySelector('meta[property="twitter:url"]'); if (tw) tw.content = url;
+      var img = document.querySelector('meta[property="og:image"]'); if (img) img.content = loc.origin + '/og.png';
+      var timg = document.querySelector('meta[name="twitter:image"]'); if (timg) timg.content = loc.origin + '/og.png';
+    } catch (e) {}
+  }
+  sync(); window.addEventListener('DOMContentLoaded', sync);
+})();
+</script>
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Growth Navigate Startup Tools — 150 Best Tools, 50 US Business Models (2026 Directory)" />
 <meta property="og:description" content="The 2026 editorial startup tool directory: 150 tools, 50 proven US business methods, a live stack cost calculator and an AI stack architect." />
@@ -17,6 +39,11 @@
 <meta name="twitter:title" content="Growth Navigate Startup Tools — 150 Best Tools, 50 US Business Models (2026 Directory)" />
 <meta name="twitter:description" content="150 startup tools with live pricing, honest trade-offs, 50 US business methods and a live stack cost calculator." />
 <meta name="twitter:image" content="https://growthnavigate.example/og.png" />
+<meta name="twitter:url" content="https://growthnavigate.example/tools" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-01-08" />
+<meta property="article:modified_time" content="2026-01-08" />
+<meta name="theme-color" content="#090D16" />
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -96,7 +123,7 @@ tailwind.config = {
   </div>
 </header>
 
-<main id="main">
+<main id="main" class="pb-28 sm:pb-0">
 <!-- HERO -->
 <section id="top" class="relative overflow-hidden bg-ink text-white">
   <div class="mesh"></div>
@@ -229,9 +256,9 @@ tailwind.config = {
           </div>
 
           <div class="mt-4 grid grid-cols-3 gap-3">
-            <div class="rounded-2xl border border-slate-200 p-3"><p class="font-mono text-[10px] uppercase tracking-wide text-slate-500">Monthly Burn</p><p id="calcMonthly" class="tabular mt-1 text-xl font-extrabold">$0</p></div>
+            <div class="rounded-2xl border border-slate-200 p-3"><p class="font-mono text-[10px] uppercase tracking-wide text-slate-500">Monthly Burn</p><p id="calcMonthly" class="tabular mt-1 text-xl font-extrabold">$0</p><p id="calcMonthlyNote" class="mt-1 text-[10px] leading-tight text-slate-500">Monthly list price</p></div>
             <div class="rounded-2xl border border-slate-200 p-3"><p class="font-mono text-[10px] uppercase tracking-wide text-slate-500">Annual Runway Spend</p><p id="calcAnnual" class="tabular mt-1 text-xl font-extrabold">$0</p></div>
-            <div class="rounded-2xl border border-emerald2/30 bg-emerald2/5 p-3"><p class="font-mono text-[10px] uppercase tracking-wide text-emerald2">Annual Billing Savings</p><p id="calcSavings" class="tabular mt-1 text-xl font-extrabold text-emerald2">$0</p></div>
+            <div class="rounded-2xl border border-emerald2/30 bg-emerald2/5 p-3"><p id="calcSavingsLabel" class="font-mono text-[10px] uppercase tracking-wide text-emerald2">Potential Annual Savings</p><p id="calcSavings" class="tabular mt-1 text-xl font-extrabold text-emerald2">$0</p></div>
           </div>
 
           <div class="mt-5">
@@ -452,7 +479,7 @@ tailwind.config = {
         <button type="button" data-billing="annual" class="billingBtn rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold">Annual -20%</button>
       </div>
       <div class="tabular mt-3 grid grid-cols-3 gap-2 text-center text-[11px]">
-        <div class="rounded-lg bg-white p-2"><span class="block font-mono text-[9px] uppercase text-slate-400">Burn</span><b id="drawerMonthly">$0</b></div>
+        <div class="rounded-lg bg-white p-2"><span class="block font-mono text-[9px] uppercase text-slate-400">Burn</span><b id="drawerMonthly">$0</b><span id="drawerMonthlyNote" class="block text-[9px] text-slate-400">list price</span></div>
         <div class="rounded-lg bg-white p-2"><span class="block font-mono text-[9px] uppercase text-slate-400">Annual</span><b id="drawerAnnual">$0</b></div>
         <div class="rounded-lg bg-white p-2"><span class="block font-mono text-[9px] uppercase text-slate-400">Save</span><b id="drawerSavings" class="text-emerald2">$0</b></div>
       </div>
@@ -486,8 +513,9 @@ tailwind.config = {
       "datePublished": "2026-01-08",
       "dateModified": "2026-01-08",
       "author": { "@type": "Organization", "name": "Growth Navigate Editorial" },
-      "publisher": { "@type": "Organization", "name": "Growth Navigate" },
-      "mainEntityOfPage": "https://growthnavigate.example/tools",
+      "publisher": { "@type": "Organization", "name": "Growth Navigate", "logo": { "@type": "ImageObject", "url": "https://growthnavigate.example/og.png" } },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://growthnavigate.example/tools" },
+      "image": "https://growthnavigate.example/og.png",
       "keywords": "growth navigate startup tools, startup stack, startup tool directory, SaaS tools 2026",
       "articleSection": ["SEO Tools", "Writing Tools", "Bypass ChatGPT", "Video Creator", "Freelancer", "Creator", "Founder"],
       "inLanguage": "en-US"
@@ -551,9 +579,9 @@ const PRICING = ['Free Forever', 'Freemium', 'Paid'];
 const BRANDS = {
   'Ahrefs':['ahrefs.com','#0B1F3A','AH'],'Semrush':['semrush.com','#FF642D','SE'],
   'Google Search Console':['search.google.com','#4285F4','GS'],'Surfer SEO':['surferseo.com','#1F8DD6','SU'],
-  'Screaming Frog':['screamingfrog.co.uk','#111827','SF'],'LowFruits':['lowfruits.com','#3B7A57','LF'],
+  'Screaming Frog':['screamingfrog.co.uk','#111827','SF'],'LowFruits':['www.lowfruits.com','#3B7A57','LF'],
   'Mangools':['mangools.com','#0B7285','MG'],'Moz Pro':['moz.com','#0F9D58','MZ'],
-  'Ubersuggest':['ubersuggest.com','#EB5A0A','UB'],'SE Ranking':['se-ranking.com','#1B58F9','SR'],
+  'Ubersuggest':['ubersuggest.com','#EB5A0A','UB'],'SE Ranking':['','#1B58F9','SR'],
   'Rank Math':['rankmath.com','#2B3AEF','RM'],'Yoast SEO':['yoast.com','#0A66C2','YO'],
   'Clearscope':['clearscope.io','#00C2A8','CS'],'Frase.io':['frase.io','#7C3AED','FR'],
   'NeuronWriter':['neuronwriter.com','#2A6FF6','NW'],'AnswerThePublic':['answerthepublic.com','#F59E0B','AP'],
@@ -565,14 +593,14 @@ const BRANDS = {
   'Hemingway Editor Plus':['hemingwayapp.com','#10B981','HE'],'Writesonic':['writesonic.com','#7C3AED','WS'],
   'Notion AI':['notion.so','#111827','NA'],'ChatGPT Plus':['chatgpt.com','#10A37F','CG'],
   'Perplexity Pro':['perplexity.ai','#20808D','PP'],'Rytr':['rytr.me','#0EA5E9','RY'],
-  'ProWritingAid':['prowritingaid.com','#6E56CF','PW'],'Wordtune':['wordtune.com','#3B82F6','WT'],
+  'ProWritingAid':['https://prowritingaid.com/favicon.ico','#6E56CF','PW'],'Wordtune':['wordtune.com','#3B82F6','WT'],
   'Sudowrite':['sudowrite.com','#FF4F00','SW'],'Anyword':['anyword.com','#2563EB','AW'],
   'KoalaWriter':['koalawriter.com','#22C55E','KW'],'Scalenut':['scalenut.com','#14B8A6','SN'],
   'LanguageTool':['languagetool.org','#0F172A','LT'],'Ulysses':['ulysses.app','#4F46E5','UL'],
-  'iA Writer':['ia.net','#111827','IA'],'Scrivener':['literatureandlatent.com','#C2410C','SCR'],
+  'iA Writer':['ia.net','#111827','IA'],'Scrivener':['','#C2410C','SCR'],
   'DeepL Write':['deepl.com','#0F2B5B','DL'],'Google Docs':['docs.google.com','#4285F4','GD'],
   'Undetectable AI':['undetectable.ai','#EF4444','UA'],'Humbot':['humbot.com','#7C3AED','HB'],
-  'StealthWriter':['stealthwriter.com','#22C55E','SW2'],'BypassGPT':['bypassgpt.com','#6366F1','BG'],
+  'StealthWriter':['stealthwriter.com','#22C55E','SW2'],'BypassGPT':['','#6366F1','BG'],
   'QuillBot':['quillbot.com','#2EB67D','QB'],'Phrasly':['phrasly.ai','#0EA5E9','PH'],
   'GPTZero':['gptzero.me','#111827','GZ'],'Originality.ai':['originality.ai','#F59E0B','OA'],
   'Winston AI':['winstonai.com','#1D4ED8','WA'],'Copyleaks':['copyleaks.com','#F97316','CL'],
@@ -582,7 +610,7 @@ const BRANDS = {
   'Sapling AI Detector':['sapling.ai','#0EA5E9','SAP'],'Scribbr AI Checker':['scribbr.com','#1E40AF','SBR'],
   'Descript':['descript.com','#7C3AED','DS'],'CapCut Pro':['capcut.com','#111827','CC'],
   'OpusClip':['opus.pro','#6366F1','OC'],'Loom':['loom.com','#625DF5','LM'],
-  'HeyGen':['heygen.com','#0EA5E9','HG'],'Screen Studio':['screencast.so','#111827','SST'],
+  'HeyGen':['heygen.com','#0EA5E9','HG'],'Screen Studio':['screen.studio','#111827','SST'],
   'Riverside.fm':['riverside.fm','#4F46E5','RV'],'Adobe Premiere Pro':['adobe.com','#FF0000','ADP'],
   'DaVinci Resolve':['blackmagicdesign.com','#0B7285','DV'],'Runway Gen-3':['runwayml.com','#111827','RW'],
   'Synthesia':['synthesia.io','#0F766E','SY'],'InVideo AI':['invideo.io','#7C3AED','IV'],
@@ -630,7 +658,7 @@ const BRANDS = {
   'Adobe Photoshop':['adobe.com','#31A8FF','APH'],'WordPress':['wordpress.org','#21759B','WP'],
   'Google AdSense':['adsense.google.com','#4285F4','GA'],'Impact':['impact.com','#0B7285','IM'],
   'Awin':['awin.com','#FF5300','AW'],'PartnerStack':['partnerstack.com','#7C3AED','PS'],
-  'Amazon Associates':['affiliate-program.amazon.com','#FF9900','AAA'],'Lasso':['lasso.app','#6366F1','LSO'],
+  'Amazon Associates':['affiliate-program.amazon.com','#FF9900','AAA'],'Lasso':['','#6366F1','LSO'],
   'Jungle Scout':['junglescout.com','#146EB4','JS'],'Helium 10':['helium10.com','#2E3192','H10'],
   'Amazon Seller Central':['sell.amazon.com','#FF9900','ASC'],'BookBolt':['bookbolt.com','#2563EB','BB'],
   'DSers':['dsers.com','#5B21B6','DS'],'Zendrop':['zendrop.com','#6366F1','ZD'],
@@ -658,7 +686,7 @@ const BRANDS = {
   'Fidelity':['fidelity.com','#2E7D32','FD'],'E*TRADE':['etrade.com','#6633CC','ET'],
   'Fundrise':['fundrise.com','#0EA5E9','FR2'],'RealtyMogul':['realtymogul.com','#1D4ED8','RM'],
   'Arrived':['arrived.com','#22C55E','AR'],'Stripe':['stripe.com','#635BFF','STR'],
-  'CapCut':['capcut.com','#111827','CC2'],'Lasso App':['lasso.app','#6366F1','LSO'],
+  'CapCut':['capcut.com','#111827','CC2'],
   'Fiverr':['fiverr.com','#1DBF73','FV'],'Grammarly Free':['grammarly.com','#15C39A','GRF'],'Sprout Social':['sproutsocial.com','#1B4332','SS']
 };
 
@@ -819,56 +847,56 @@ Asana|0|0|Freemium|Seed|Free tier, ten users|Project management for cross-functi
 `.trim().split('\n');
 
 const METHODS = [
-  { t:'Freelancing On Upwork', track:'Freelance & Services', tools:['Upwork Business','LinkedIn','Contra'], note:'Land retainer clients, not one-off gigs' },
-  { t:'Freelancing On Fiverr', track:'Freelance & Services', tools:['Fiverr Pro','Fiverr','Contra'], note:'Niche packs outperform generalist gigs' },
-  { t:'Content Writing', track:'Content & Creator', tools:['Grammarly','Surfer SEO','Jasper'], note:'Brief-first writing ranks and converts' },
-  { t:'Copywriting', track:'Content & Creator', tools:['Jasper','Copy.ai','Grammarly'], note:'Test three headlines before you ship' },
-  { t:'Graphic Designing', track:'Content & Creator', tools:['Canva Pro','Adobe Photoshop','Figma'], note:'Package brand kits, not single assets' },
-  { t:'Video Editing', track:'Content & Creator', tools:['Adobe Premiere Pro','CapCut Pro','DaVinci Resolve'], note:'Learn one NLE deeply, then repurpose' },
-  { t:'YouTube Channel', track:'Content & Creator', tools:['YouTube Studio','VidIQ','TubeBuddy'], note:'Ship weekly, monetise after 1k subs' },
-  { t:'TikTok Creator Rewards', track:'Content & Creator', tools:['TikTok Studio','CapCut','OpusClip'], note:'Post daily, repurpose the winners' },
-  { t:'Facebook Page Monetization', track:'Content & Creator', tools:['Meta Business Suite','Canva','CapCut'], note:'Community drives reach more than ads' },
-  { t:'Instagram Reels Bonus (Invite-Only) & Subscriptions', track:'Content & Creator', tools:['Instagram','Canva','CapCut'], note:'Treat the bonus as upside, not income' },
-  { t:'Blogging With AdSense', track:'Content & Creator', tools:['WordPress','Google AdSense','Rank Math'], note:'Programmatic SEO works for narrow topics' },
-  { t:'Affiliate Marketing', track:'E-Commerce & Digital', tools:['Impact','Awin','PartnerStack'], note:'Pick programs with real commission tiers' },
-  { t:'Amazon Associates', track:'E-Commerce & Digital', tools:['Amazon Associates','WordPress','Lasso'], note:'Comparison tables convert best' },
-  { t:'Amazon FBA', track:'E-Commerce & Digital', tools:['Jungle Scout','Helium 10','Amazon Seller Central'], note:'Margin dies on paid ads alone' },
-  { t:'Amazon KDP', track:'E-Commerce & Digital', tools:['Amazon KDP','Canva','BookBolt'], note:'Cover quality drives click-through' },
-  { t:'Dropshipping', track:'E-Commerce & Digital', tools:['Shopify','DSers','Zendrop'], note:'Own the customer relationship, not just the order' },
-  { t:'Shopify Store', track:'E-Commerce & Digital', tools:['Shopify','Klaviyo','Judge.me'], note:'Reviews and email beats discount traffic' },
-  { t:'Etsy Shop', track:'E-Commerce & Digital', tools:['Etsy','Marmalead','eRank'], note:'Seasonality decides your inventory calendar' },
-  { t:'Print On Demand', track:'E-Commerce & Digital', tools:['Printful','Printify','Canva'], note:'Test demand before you order stock' },
-  { t:'Virtual Assistant', track:'Freelance & Services', tools:['Notion','Trello','Google Workspace'], note:'Document every recurring process once' },
-  { t:'Online Tutoring', track:'Freelance & Services', tools:['Wyzant','Varsity Tutors','Zoom Workplace'], note:'Specialise in exam prep for pricing power' },
-  { t:'Sell Online Courses', track:'Content & Creator', tools:['Teachable','Thinkific','Kajabi'], note:'Sell the outcome, then teach the system' },
-  { t:'Sell Ebooks On Gumroad', track:'Content & Creator', tools:['Gumroad','Canva','BookBolt'], note:'Bundle ebooks into a mini-course' },
-  { t:'Sell Notion Templates', track:'Content & Creator', tools:['Gumroad','Notion','Lemon Squeezy'], note:'Templates need a video walkthrough to sell' },
-  { t:'Sell Canva Templates', track:'Content & Creator', tools:['Canva Pro','Etsy','Gumroad'], note:'One template pack, many niches' },
-  { t:'Stock Photography', track:'Content & Creator', tools:['Adobe Stock','Shutterstock','Getty Images'], note:'Model releases and keywords decide approval' },
-  { t:'Voice Over Work', track:'Content & Creator', tools:['Voices','ACX','Audacity'], note:'Home studio noise control beats expensive mics' },
-  { t:'Podcasting', track:'Content & Creator', tools:['Spotify for Creators','Riverside.fm','Descript'], note:'Repurpose one episode into 10 assets' },
-  { t:'Email Marketing Service', track:'Content & Creator', tools:['Mailchimp','Kit (ConvertKit)','Klaviyo'], note:'Owned email beats every paid channel' },
-  { t:'Social Media Management', track:'Content & Creator', tools:['Hootsuite','Buffer','Sprout Social'], note:'Batch schedule to reclaim 5+ hours weekly' },
-  { t:'SEO Services', track:'Freelance & Services', tools:['Ahrefs','Semrush','Google Search Console'], note:'Sell audits and implementation, not promises' },
-  { t:'Web Development', track:'Tech', tools:['VS Code','GitHub','Vercel'], note:'Ship in public and keep a changelog' },
-  { t:'App Development', track:'Tech', tools:['Flutter','Xcode','Android Studio'], note:'Ship one platform first, then the second' },
-  { t:'WordPress Development', track:'Tech', tools:['WordPress','Elementor','WP Engine'], note:'Maintenance retainers beat one-off builds' },
-  { t:'UI UX Design', track:'Tech', tools:['Figma','Adobe XD','Framer'], note:'Prototype the risky flow before polishing' },
-  { t:'AI Automation Services', track:'AI & Dev', tools:['Zapier','Make','n8n'], note:'Charge for outcomes, not for tool setup' },
-  { t:'AI Prompt Engineering', track:'AI & Dev', tools:['ChatGPT Plus','Claude Pro','Midjourney'], note:'Evals beat clever prompts every time' },
-  { t:'Chatbot Development', track:'AI & Dev', tools:['ManyChat','Chatfuel','Voiceflow'], note:'Lead capture is the monetisable part' },
-  { t:'Translation Services', track:'AI & Dev', tools:['DeepL Write','Smartling','ProZ'], note:'Human QA is what clients pay for' },
-  { t:'Transcription Work', track:'AI & Dev', tools:['Rev','Otter.ai','Descript'], note:'Turn rough transcripts into edited show notes' },
-  { t:'User Testing', track:'Freelance & Services', tools:['UserTesting','Maze','Lyssna'], note:'Sell findings, not participant recruitment' },
-  { t:'Online Surveys', track:'Freelance & Services', tools:['Swagbucks','Survey Junkie','UserTesting'], note:'Volume income, capped upside' },
-  { t:'Sell Stock Videos', track:'Content & Creator', tools:['Adobe Stock','Pond5','Shutterstock'], note:'Marketplace exclusivity slows payouts' },
-  { t:'Domain Flipping', track:'Finance & Assets', tools:['GoDaddy Auctions','Sedo','Namecheap'], note:'Speculative; expect most names to fail' },
-  { t:'Website Flipping', track:'Finance & Assets', tools:['Flippa','Empire Flippers','Motion Invest'], note:'Due diligence on traffic quality is everything' },
-  { t:'Stock Market Investing', track:'Finance & Assets', tools:['Robinhood','Fidelity','E*TRADE'], note:'Long horizons, low fees, no shortcuts' },
-  { t:'Real Estate Crowdfunding', track:'Finance & Assets', tools:['Fundrise','RealtyMogul','Arrived'], note:'Illiquid holdings with dividend variations' },
-  { t:'Newsletter On Beehiiv', track:'Content & Creator', tools:['beehiiv','Substack','Kit (ConvertKit)'], note:'Ad network and referrals beat paid subs early' },
-  { t:'Consulting And Coaching', track:'Freelance & Services', tools:['Calendly','Zoom Workplace','Stripe'], note:'Package a diagnostic, not hours' },
-  { t:'Digital Agency', track:'Freelance & Services', tools:['HubSpot CRM','Slack','Asana'], note:'Standardise delivery to scale past five staff' }
+  { t:'Freelancing On Upwork', track:'Freelance & Services', tools:['Upwork Business','LinkedIn','Contra'], note:'Land retainer clients, not one-off gigs', mapIds:['Upwork Business','Contra','Trello'] },
+  { t:'Freelancing On Fiverr', track:'Freelance & Services', tools:['Fiverr Pro','Fiverr','Contra'], note:'Niche packs outperform generalist gigs', mapIds:['Fiverr Pro','Contra','Clockify'] },
+  { t:'Content Writing', track:'Content & Creator', tools:['Grammarly','Surfer SEO','Jasper'], note:'Brief-first writing ranks and converts', mapIds:['Grammarly','Surfer SEO','Jasper'] },
+  { t:'Copywriting', track:'Content & Creator', tools:['Jasper','Copy.ai','Grammarly'], note:'Test three headlines before you ship', mapIds:['Jasper','Copy.ai','Grammarly'] },
+  { t:'Graphic Designing', track:'Content & Creator', tools:['Canva Pro','Adobe Photoshop','Figma'], note:'Package brand kits, not single assets', mapIds:['Canva Pro','Figma','Midjourney'] },
+  { t:'Video Editing', track:'Content & Creator', tools:['Adobe Premiere Pro','CapCut Pro','DaVinci Resolve'], note:'Learn one NLE deeply, then repurpose', mapIds:['Adobe Premiere Pro','CapCut Pro','DaVinci Resolve'] },
+  { t:'YouTube Channel', track:'Content & Creator', tools:['YouTube Studio','VidIQ','TubeBuddy'], note:'Ship weekly, monetise after 1k subs', mapIds:['YouTube Studio','VidIQ','TubeBuddy'] },
+  { t:'TikTok Creator Rewards', track:'Content & Creator', tools:['TikTok Studio','CapCut','OpusClip'], note:'Post daily, repurpose the winners', mapIds:['CapCut Pro','OpusClip','Submagic'] },
+  { t:'Facebook Page Monetization', track:'Content & Creator', tools:['Meta Business Suite','Canva','CapCut'], note:'Community drives reach more than ads', mapIds:['Canva Pro','CapCut Pro','Buffer'] },
+  { t:'Instagram Reels Bonus (Invite-Only) & Subscriptions', track:'Content & Creator', tools:['Instagram','Canva','CapCut'], note:'Treat the bonus as upside, not income', mapIds:['Canva Pro','CapCut Pro','Buffer'] },
+  { t:'Blogging With AdSense', track:'Content & Creator', tools:['WordPress','Google AdSense','Rank Math'], note:'Programmatic SEO works for narrow topics', mapIds:['Yoast SEO','Rank Math','Google Docs'] },
+  { t:'Affiliate Marketing', track:'E-Commerce & Digital', tools:['Impact','Awin','PartnerStack'], note:'Pick programs with real commission tiers', mapIds:['Mailchimp','Kit (ConvertKit)','beehiiv'] },
+  { t:'Amazon Associates', track:'E-Commerce & Digital', tools:['Amazon Associates','WordPress','Lasso'], note:'Comparison tables convert best', mapIds:['Yoast SEO','Rank Math','Gumroad'] },
+  { t:'Amazon FBA', track:'E-Commerce & Digital', tools:['Jungle Scout','Helium 10','Amazon Seller Central'], note:'Margin dies on paid ads alone', mapIds:['Shopify','Klaviyo','Airtable'] },
+  { t:'Amazon KDP', track:'E-Commerce & Digital', tools:['Amazon KDP','Canva','BookBolt'], note:'Cover quality drives click-through', mapIds:['Canva Pro','Gumroad','Lemon Squeezy'] },
+  { t:'Dropshipping', track:'E-Commerce & Digital', tools:['Shopify','DSers','Zendrop'], note:'Own the customer relationship, not just the order', mapIds:['Shopify','Airtable','Wave Accounting'] },
+  { t:'Shopify Store', track:'E-Commerce & Digital', tools:['Shopify','Klaviyo','Judge.me'], note:'Reviews and email beats discount traffic', mapIds:['Shopify','Klaviyo','Crisp Chat'] },
+  { t:'Etsy Shop', track:'E-Commerce & Digital', tools:['Etsy','Marmalead','eRank'], note:'Seasonality decides your inventory calendar', mapIds:['Canva Pro','Gumroad','Lemon Squeezy'] },
+  { t:'Print On Demand', track:'E-Commerce & Digital', tools:['Printful','Printify','Canva'], note:'Test demand before you order stock', mapIds:['Canva Pro','Gumroad','Shopify'] },
+  { t:'Virtual Assistant', track:'Freelance & Services', tools:['Notion','Trello','Google Workspace'], note:'Document every recurring process once', mapIds:['Notion','Trello','Google Docs'] },
+  { t:'Online Tutoring', track:'Freelance & Services', tools:['Wyzant','Varsity Tutors','Zoom Workplace'], note:'Specialise in exam prep for pricing power', mapIds:['Zoom Workplace','Calendly','Notion'] },
+  { t:'Sell Online Courses', track:'Content & Creator', tools:['Teachable','Thinkific','Kajabi'], note:'Sell the outcome, then teach the system', mapIds:['Teachable','Thinkific','Kajabi'] },
+  { t:'Sell Ebooks On Gumroad', track:'Content & Creator', tools:['Gumroad','Canva','BookBolt'], note:'Bundle ebooks into a mini-course', mapIds:['Gumroad','Canva Pro','Lemon Squeezy'] },
+  { t:'Sell Notion Templates', track:'Content & Creator', tools:['Gumroad','Notion','Lemon Squeezy'], note:'Templates need a video walkthrough to sell', mapIds:['Gumroad','Notion','Lemon Squeezy'] },
+  { t:'Sell Canva Templates', track:'Content & Creator', tools:['Canva Pro','Etsy','Gumroad'], note:'One template pack, many niches', mapIds:['Canva Pro','Gumroad','Lemon Squeezy'] },
+  { t:'Stock Photography', track:'Content & Creator', tools:['Adobe Stock','Shutterstock','Getty Images'], note:'Model releases and keywords decide approval', mapIds:['Canva Pro','Midjourney','Google Docs'] },
+  { t:'Voice Over Work', track:'Content & Creator', tools:['Voices','ACX','Audacity'], note:'Home studio noise control beats expensive mics', mapIds:['ElevenLabs','Descript','CapCut Pro'] },
+  { t:'Podcasting', track:'Content & Creator', tools:['Spotify for Creators','Riverside.fm','Descript'], note:'Repurpose one episode into 10 assets', mapIds:['Spotify for Creators','Riverside.fm','Descript'] },
+  { t:'Email Marketing Service', track:'Content & Creator', tools:['Mailchimp','Kit (ConvertKit)','Klaviyo'], note:'Owned email beats every paid channel', mapIds:['Mailchimp','Kit (ConvertKit)','Klaviyo'] },
+  { t:'Social Media Management', track:'Content & Creator', tools:['Hootsuite','Buffer','Sprout Social'], note:'Batch schedule to reclaim 5+ hours weekly', mapIds:['Hootsuite','Buffer','Later'] },
+  { t:'SEO Services', track:'Freelance & Services', tools:['Ahrefs','Semrush','Google Search Console'], note:'Sell audits and implementation, not promises', mapIds:['Ahrefs','Semrush','Google Search Console'] },
+  { t:'Web Development', track:'Tech', tools:['VS Code','GitHub','Vercel'], note:'Ship in public and keep a changelog', mapIds:['GitHub','Vercel','Figma'] },
+  { t:'App Development', track:'Tech', tools:['Flutter','Xcode','Android Studio'], note:'Ship one platform first, then the second', mapIds:['Vercel','GitHub','Supabase'] },
+  { t:'WordPress Development', track:'Tech', tools:['WordPress','Elementor','WP Engine'], note:'Maintenance retainers beat one-off builds', mapIds:['Webflow','Rank Math','Yoast SEO'] },
+  { t:'UI UX Design', track:'Tech', tools:['Figma','Adobe XD','Framer'], note:'Prototype the risky flow before polishing', mapIds:['Figma','Framer','Webflow'] },
+  { t:'AI Automation Services', track:'AI & Dev', tools:['Zapier','Make','n8n'], note:'Charge for outcomes, not for tool setup', mapIds:['Zapier','Make','n8n'] },
+  { t:'AI Prompt Engineering', track:'AI & Dev', tools:['ChatGPT Plus','Claude Pro','Midjourney'], note:'Evals beat clever prompts every time', mapIds:['ChatGPT Plus','Claude Pro','Midjourney'] },
+  { t:'Chatbot Development', track:'AI & Dev', tools:['ManyChat','Chatfuel','Voiceflow'], note:'Lead capture is the monetisable part', mapIds:['Intercom','Crisp Chat','Trello'] },
+  { t:'Translation Services', track:'AI & Dev', tools:['DeepL Write','Smartling','ProZ'], note:'Human QA is what clients pay for', mapIds:['DeepL Write','LanguageTool','Google Docs'] },
+  { t:'Transcription Work', track:'AI & Dev', tools:['Rev','Otter.ai','Descript'], note:'Turn rough transcripts into edited show notes', mapIds:['Descript','Notion AI','Google Docs'] },
+  { t:'User Testing', track:'Freelance & Services', tools:['UserTesting','Maze','Lyssna'], note:'Sell findings, not participant recruitment', mapIds:['PostHog','Airtable','Loom'] },
+  { t:'Online Surveys', track:'Freelance & Services', tools:['Swagbucks','Survey Junkie','UserTesting'], note:'Volume income, capped upside', mapIds:['Trello','Google Docs','Notion'] },
+  { t:'Sell Stock Videos', track:'Content & Creator', tools:['Adobe Stock','Pond5','Shutterstock'], note:'Marketplace exclusivity slows payouts', mapIds:['CapCut Pro','ElevenLabs','Midjourney'] },
+  { t:'Domain Flipping', track:'Finance & Assets', tools:['GoDaddy Auctions','Sedo','Namecheap'], note:'Speculative; expect most names to fail', mapIds:['PandaDoc','Payoneer','Wise Business'] },
+  { t:'Website Flipping', track:'Finance & Assets', tools:['Flippa','Empire Flippers','Motion Invest'], note:'Due diligence on traffic quality is everything', mapIds:['Webflow','Shopify','Google Docs'] },
+  { t:'Stock Market Investing', track:'Finance & Assets', tools:['Robinhood','Fidelity','E*TRADE'], note:'Long horizons, low fees, no shortcuts', mapIds:['Payoneer','Wise Business','Wave Accounting'] },
+  { t:'Real Estate Crowdfunding', track:'Finance & Assets', tools:['Fundrise','RealtyMogul','Arrived'], note:'Illiquid holdings with dividend variations', mapIds:['Wise Business','Mercury Business','Payoneer'] },
+  { t:'Newsletter On Beehiiv', track:'Content & Creator', tools:['beehiiv','Substack','Kit (ConvertKit)'], note:'Ad network and referrals beat paid subs early', mapIds:['beehiiv','Substack','Kit (ConvertKit)'] },
+  { t:'Consulting And Coaching', track:'Freelance & Services', tools:['Calendly','Zoom Workplace','Stripe'], note:'Package a diagnostic, not hours', mapIds:['Calendly','Zoom Workplace','Stripe Billing'] },
+  { t:'Digital Agency', track:'Freelance & Services', tools:['HubSpot CRM','Slack','Asana'], note:'Standardise delivery to scale past five staff', mapIds:['HubSpot CRM','Slack','Asana'] }
 ];
 const DISPLAY = { 'Awin':'Awin (formerly ShareASale)', 'Kit (ConvertKit)':'Kit (ConvertKit)', 'Spotify for Creators':'Spotify for Creators', 'Sprout Social':'Sprout Social' };
 const TRACKS = ['Freelance & Services','Content & Creator','E-Commerce & Digital','Tech','AI & Dev','Finance & Assets'];
@@ -950,8 +978,13 @@ const PRESETS = {
   function logoHTML(name, size) {
     const b = brandOf(name);
     const s = size || 32;
-    const img = b.domain
-      ? '<img src="https://www.google.com/s2/favicons?domain=' + encodeURIComponent(b.domain) + '&sz=64" alt="" loading="lazy" onerror="this.remove()" />'
+    const abs = b.domain.indexOf('http') === 0;
+    const src = !b.domain ? '' : (abs
+      ? b.domain
+      : 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(b.domain) + '&sz=64');
+    const fb = !b.domain || abs ? '' : 'https://' + b.domain.replace(/^www\./, '') + '/favicon.ico';
+    const img = src
+      ? '<img src="' + src + '" alt="" loading="lazy" width="' + s + '" height="' + s + '" onerror="window.gnLogoFallback(this,\'' + fb + '\')" />'
       : '';
     return '<span class="brandbox" style="width:' + s + 'px;height:' + s + 'px;background:' + b.color + '1A;border:1px solid ' + b.color + '3D">'
       + '<span class="mono" style="color:' + b.color + ';font-size:' + Math.round(s * 0.34) + 'px">' + esc(b.mono) + '</span>'
@@ -1121,16 +1154,19 @@ const PRESETS = {
   /* ============================================================
      TAB 2 / DRAWER — calculator
      ============================================================ */
-  function monthlyFor(t) { return t.perSeat ? t.price * state.seats : t.price; }
+  function baseMonthlyFor(t) { return t.perSeat ? t.price * state.seats : t.price; }
+  function billingFactor() { return state.billing === 'annual' ? 0.8 : 1; }
+  function monthlyFor(t) { return baseMonthlyFor(t) * billingFactor(); }
   function stackTools() {
     return state.stackIds.map(toolById).filter(Boolean);
   }
   function calcNumbers() {
     const items = stackTools();
-    const monthly = items.reduce((s, t) => s + monthlyFor(t), 0);
-    const annualSpend = state.billing === 'annual' ? monthly * 12 * 0.8 : monthly * 12;
-    const savings = monthly * 12 - annualSpend;
-    return { items: items, monthly: monthly, annual: annualSpend, savings: savings };
+    const base = items.reduce((s, t) => s + baseMonthlyFor(t), 0);
+    const monthly = base * billingFactor();
+    const annualSpend = monthly * 12;
+    const savings = base * 12 * 0.2;
+    return { items: items, base: base, monthly: monthly, annual: annualSpend, savings: savings };
   }
   function renderCalc() {
     const n = calcNumbers();
@@ -1138,6 +1174,14 @@ const PRESETS = {
     set('#calcMonthly', money(n.monthly)); set('#calcAnnual', money(n.annual));
     set('#calcSavings', money(n.savings)); set('#drawerMonthly', money(n.monthly));
     set('#drawerAnnual', money(n.annual)); set('#drawerSavings', money(n.savings));
+    const mn = $('#calcMonthlyNote');
+    if (mn) mn.textContent = state.billing === 'annual'
+      ? 'Annual billing applied (−20% vs list price)'
+      : 'Monthly list price · switch to annual to save ' + money(n.savings);
+    const sl = $('#calcSavingsLabel');
+    if (sl) sl.textContent = state.billing === 'annual' ? 'Annual Billing Savings' : 'Potential Annual Savings';
+    const dn = $('#drawerMonthlyNote');
+    if (dn) dn.textContent = state.billing === 'annual' ? 'annual −20%' : 'list price';
     const sv = $('#seatValue'); if (sv) sv.textContent = state.seats;
     const dv = $('#drawerSeatValue'); if (dv) dv.textContent = state.seats;
     const ss = $('#seatSlider'); if (ss && Number(ss.value) !== state.seats) ss.value = state.seats;
@@ -1162,7 +1206,8 @@ const PRESETS = {
     return '<div class="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white p-2.5">' +
       logoHTML(t.name, 26) +
       '<div class="min-w-0 flex-1"><p class="truncate text-xs font-bold">' + esc(t.name) + '</p>' +
-      '<p class="tabular text-[11px] text-slate-500">' + money(cost) + '/mo' + (t.perSeat ? ' × ' + state.seats + ' seats' : ' flat') + '</p></div>' +
+      '<p class="tabular text-[11px] text-slate-500">' + money(cost) + '/mo' + (t.perSeat ? ' × ' + state.seats + ' seats' : ' flat') +
+      (state.billing === 'annual' ? ' · annual −20%' : '') + '</p></div>' +
       '<button type="button" data-act="stack-remove" data-id="' + t.id + '" class="shrink-0 rounded-lg px-2 py-1 text-xs font-bold text-rose-500 hover:bg-rose-50" aria-label="Remove ' + esc(t.name) + '">✕</button></div>';
   }
   function renderStackList(items) {
@@ -1305,7 +1350,7 @@ const PRESETS = {
   function renderQuiz() {
     const body = $('#quizBody'), label = $('#quizStepLabel'), prog = $('#quizProgress');
     if (!body) return;
-    if (label) label.textContent = 'Step ' + (quizStep + 1) + ' of 3';
+    if (label) label.textContent = quizStep < QUIZ.length ? ('Step ' + (quizStep + 1) + ' of 3') : 'Complete';
     if (prog) prog.style.width = (quizStep < QUIZ.length ? ((quizStep + 1) / 3 * 100) : 100) + '%';
     if (quizStep < QUIZ.length) {
       const q = QUIZ[quizStep];
@@ -1324,17 +1369,19 @@ const PRESETS = {
     const want = { 'Get more inbound leads': ['seo'], 'Launch and sell a paid product': ['founder'], 'Sell services or freelance work': ['freelancer'], 'Build a content audience': ['creator'] }[goal] || ['founder'];
     const cap = { '$0–$50': 50, '$50–$150': 150, '$150–$400': 400, '$400+': 99999 }[budget];
     const seats = { 'Just me': 1, '2–3 people': 3, '4–8 people': 8, '9+ people': 15 }[team];
+    function quizCost(t, n) { return t.perSeat ? t.price * n : t.price; }
     const pool = allTools().filter(function (t) {
-      const c = monthlyFor(t) * (t.perSeat ? seats : 1);
-      return c <= cap && want.indexOf(t.cat) > -1;
+      return quizCost(t, seats) <= cap && want.indexOf(t.cat) > -1;
     });
     const chosen = pool.slice(0, 5);
-    while (chosen.length < 5) { const extra = allTools().filter(t => chosen.indexOf(t) === -1)[chosen.length % 10]; if (extra) chosen.push(extra); else break; }
+    const rest = allTools().filter(function (t) { return chosen.indexOf(t) === -1; });
+    for (let i = 0; i < rest.length && chosen.length < 5; i++) chosen.push(rest[i]);
     return { chosen: chosen, seats: seats, cap: cap, goal: goal, team: team, budget: budget };
   }
   function renderQuizResult(body) {
     const r = quizResultTools();
     const burn = r.chosen.reduce(function (s, t) { return s + (t.perSeat ? t.price * r.seats : t.price); }, 0);
+    const burnBase = r.chosen.reduce(function (s, t) { return s + (t.perSeat ? t.price * r.seats : t.price); }, 0);
     const pcts = [98, 96, 94, 92, 90];
     body.innerHTML = '<p class="text-base font-extrabold">Your matched stack</p>' +
       '<p class="mt-1 text-sm text-slate-600">Goal: <b>' + esc(r.goal) + '</b> · Team: <b>' + esc(r.team) + '</b> · Budget: <b>' + esc(r.budget) + '</b></p>' +
@@ -1486,11 +1533,8 @@ const PRESETS = {
     const shown = (forceAll || state.methods.expanded) ? rows : rows.slice(0, 12);
     body.innerHTML = shown.map(function (m) {
       const pills = m.tools.map(function (n) {
-        const t = BY_NAME[n];
-        const color = t ? brandOf(n).color : '#64748B';
         return '<span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white py-0.5 pl-0.5 pr-2.5 text-[11px] font-bold">' +
-          (t ? logoHTML(n, 18) : '<span class="brandbox" style="width:18px;height:18px;background:' + color + '1A;border:1px solid ' + color + '3D"><span class="mono" style="color:' + color + ';font-size:7px">' + esc(initials(n)) + '</span></span>') +
-          esc(DISPLAY[n] || n) + '</span>';
+          logoHTML(n, 18) + esc(DISPLAY[n] || n) + '</span>';
       }).join(' ');
       return '<tr class="border-t border-slate-100 align-top hover:bg-slate-50/60">' +
         '<td class="tabular px-4 py-3 font-mono text-xs text-slate-400">' + (m.i + 1) + '</td>' +
@@ -1720,7 +1764,7 @@ const PRESETS = {
     else if (act === 'preset') loadPreset(el.getAttribute('data-preset'));
     else if (act === 'method-load') {
       const m = METHODS[parseInt(el.getAttribute('data-i'), 10)];
-      const ids = m.tools.map(function (n) { const t = BY_NAME[n]; return t ? t.id : null; }).filter(Boolean);
+      const ids = (m.mapIds || []).map(function (n) { const t = BY_NAME[n]; return t ? t.id : null; }).filter(Boolean);
       if (!ids.length) { toast('No directory tools mapped for "' + m.t + '" yet', 'err'); return; }
       setStack(ids, state.seats);
       toast('Loaded "' + m.t + '" stack', 'ok');
