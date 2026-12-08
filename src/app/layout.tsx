@@ -15,11 +15,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const TITLE =
-  "Growth Navigate Startup Tools — 150 Best Tools, 50 US Business Models (2026 Directory)";
+const TITLE = "Growth Navigate Startup Tools — 150 Best Tools for 2026";
 
 const DESCRIPTION =
-  "The 2026 editorial directory of 150 startup tools with real starting prices, per-seat math, free-tier caps and honest trade-offs — plus a live stack cost calculator, 50 US business methods and an AI stack architect.";
+  "Growth Navigate is the 2026 directory of 150 startup tools with pricing, free-tier caps, honest trade-offs, a live stack calculator and 50 US business methods.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -34,13 +33,13 @@ export const metadata: Metadata = {
     "SaaS tools 2026",
     "US side hustle methods",
   ],
-  alternates: { canonical: "/index.html" },
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "Growth Navigate",
     title: TITLE,
     description: DESCRIPTION,
-    url: "/index.html",
+    url: "/",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: TITLE }],
     locale: "en_US",
   },
@@ -50,7 +49,6 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: ["/og.png"],
   },
-  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({

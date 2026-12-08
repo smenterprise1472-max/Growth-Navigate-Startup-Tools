@@ -24,6 +24,18 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  // Serve the single-file Growth Navigate directory at the root URL so the
+  // site has exactly ONE html document (one <title>, one meta description,
+  // one canonical). Without this, "/" rendered a Next document with its own
+  // head while "/index.html" served the static file -> duplicate head tags.
+  async rewrites() {
+    // beforeFiles so this wins over the app router's "/" route.
+    return {
+      beforeFiles: [{ source: "/", destination: "/index.html" }],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   turbopack: {
     rules: {
       "*.{jsx,tsx}": {
